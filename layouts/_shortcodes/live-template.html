@@ -1,0 +1,6 @@
+{{- $path := printf "live-templates/%s.xml" (.Get 0) -}}
+{{- with resources.Get $path -}}
+  {{- highlight .Content "xml" -}}
+{{- else -}}
+  {{- errorf "Missing live template %q at %s" $path .Position -}}
+{{- end -}}

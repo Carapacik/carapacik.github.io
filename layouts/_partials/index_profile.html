@@ -1,0 +1,18 @@
+{{- with site.Params.profileMode -}}
+<div class="profile">
+  <div class="profile_inner">
+    {{- with .imageUrl }}
+    <img draggable="false" src="{{ . | absURL }}" alt="{{ site.Params.profileMode.imageTitle }}"
+         width="{{ site.Params.profileMode.imageWidth }}" height="{{ site.Params.profileMode.imageHeight }}">
+    {{- end }}
+    <h1>{{ .title | markdownify }}</h1>
+    <span>{{ .subtitle | markdownify }}</span>
+    {{- partial "social_icons.html" . }}
+    <div class="buttons">
+      {{- range .buttons }}
+      <a class="button" href="{{ .url | relLangURL }}"><span class="button-inner">{{ .name }}</span></a>
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{- end -}}

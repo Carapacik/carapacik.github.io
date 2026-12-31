@@ -1,0 +1,7 @@
+<template name="jsondto" value="import 'package:json_annotation/json_annotation.dart';&#10;&#10;part '$class_name$.g.dart';&#10;&#10;@JsonSerializable(explicitToJson: true)&#10;class $ClassName$ {&#10;  const $ClassName$({&#10;    required this.id,&#10;    this.name,&#10;  });&#10;&#10;  factory $ClassName$.fromJson(Map&lt;String, Object?&gt; json) =&gt;&#10;      _$$$ClassName$FromJson(json);&#10;&#10;  final String id;&#10;  final String? name;&#10;&#10;  Map&lt;String, Object?&gt; toJson() =&gt; _$$$ClassName$ToJson(this);&#10;}" description="json_serializable DTO" toReformat="true" toShortenFQNames="true">
+  <variable name="ClassName" expression="" defaultValue="" alwaysStopAt="true" />
+  <variable name="class_name" expression="snakeCase(ClassName)" defaultValue="" alwaysStopAt="false" />
+  <context>
+    <option name="DART_TOPLEVEL" value="true" />
+  </context>
+</template>

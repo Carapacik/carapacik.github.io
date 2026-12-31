@@ -1,0 +1,10 @@
+{{- $core := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") -}}
+{{- $core = $core | append (resources.Match "css/common/*.css") -}}
+{{- $core = $core | append (resources.Get "css/includes/chroma-styles.css") (resources.Get "css/includes/chroma-mod.css") (resources.Get "css/core/zmedia.css") -}}
+{{- $core = $core | resources.Concat "assets/css/core.css" | minify -}}
+{{- $extended := resources.Match "css/extended/*.css" | resources.Concat "assets/css/extended.css" | minify -}}
+{{- $css := slice (resources.Get "css/core/license.css") $core $extended | resources.Concat "assets/css/stylesheet.css" -}}
+{{- if not site.Params.assets.disableFingerprinting -}}
+  {{- $css = $css | fingerprint -}}
+{{- end -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
